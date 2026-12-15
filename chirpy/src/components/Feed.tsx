@@ -4,9 +4,10 @@ import { PostCard } from "./PostCard";
 
 interface FeedProps {
   posts: Post[];
+  onToggleLike: (postId: string) => void;
 }
 
-export function Feed({ posts }: FeedProps) {
+export function Feed({ posts, onToggleLike }: FeedProps) {
   if (posts.length === 0) {
     return (
       <section className="feed-empty" aria-label="Fil d’actualité">
@@ -18,7 +19,11 @@ export function Feed({ posts }: FeedProps) {
   return (
     <section className="feed" aria-label="Fil d’actualité">
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
+        <PostCard
+          key={post.id}
+          post={post}
+          onToggleLike={() => onToggleLike(post.id)}
+        />
       ))}
     </section>
   );

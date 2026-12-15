@@ -3,12 +3,25 @@ import "./PostActions.css";
 interface PostActionsProps {
   likes: number;
   comments: number;
+  liked: boolean;
+  onToggleLike: () => void;
 }
 
-export function PostActions({ likes, comments }: PostActionsProps) {
+export function PostActions({
+  likes,
+  comments,
+  liked,
+  onToggleLike,
+}: PostActionsProps) {
   return (
     <footer className="post-actions">
-      <button className="post-actions__btn" type="button" aria-label={`${likes} j'aime`}>
+      <button
+        className="post-actions__btn"
+        type="button"
+        aria-label={liked ? "Retirer le j'aime" : "Aimer"}
+        aria-pressed={liked}
+        onClick={onToggleLike}
+      >
         <span aria-hidden="true">♡</span>
         <span>{likes}</span>
       </button>
