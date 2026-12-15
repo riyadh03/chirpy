@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import "./Layout.css";
 
 interface LayoutProps {
   header: ReactNode;
@@ -8,14 +9,12 @@ interface LayoutProps {
 
 export function Layout({ header, sidebar, children }: LayoutProps) {
   return (
-    <div className="page-shell">
-      <div className="app-header-row">{header}</div>
-      <div className="page-layout">
-        <main className="main-content">{children}</main>
-        <aside className="sidebar" aria-label="Suggestions">
-          {sidebar}
-        </aside>
-      </div>
+    <div className="layout">
+      <div className="layout__header">{header}</div>
+      <main className="layout__main">{children}</main>
+      <aside className="layout__sidebar" aria-label="Suggestions">
+        {sidebar}
+      </aside>
     </div>
   );
 }

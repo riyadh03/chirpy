@@ -1,3 +1,5 @@
+import "./PostActions.css";
+
 interface PostActionsProps {
   likes: number;
   comments: number;
@@ -6,12 +8,12 @@ interface PostActionsProps {
 export function PostActions({ likes, comments }: PostActionsProps) {
   return (
     <footer className="post-actions">
-      <button className="post-actions__button" type="button" aria-label={`${likes} j'aime`}>
+      <button className="post-actions__btn" type="button" aria-label={`${likes} j'aime`}>
         <span aria-hidden="true">♡</span>
         <span>{likes}</span>
       </button>
       <button
-        className="post-actions__button"
+        className="post-actions__btn"
         type="button"
         aria-label={`${comments} commentaires`}
       >

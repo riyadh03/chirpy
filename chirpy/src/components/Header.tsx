@@ -1,12 +1,14 @@
+import "./Header.css";
+
 export function Header() {
   return (
-    <header className="app-header">
-      <span className="app-header__mark" aria-hidden="true">
+    <header className="header">
+      <span className="header__logo" aria-hidden="true">
         c
       </span>
       <div>
-        <h1 className="app-header__title">Chirpy</h1>
-        <p className="app-header__tagline">Les idées prennent leur envol.</p>
+        <h1 className="header__title">Chirpy</h1>
+        <p className="header__tagline">Les idées prennent leur envol.</p>
       </div>
     </header>
   );

@@ -25,6 +25,8 @@ const charlie: User = {
   bio: "Photographe et amateur de randonnée.",
 };
 
+export const currentUser: User = alice;
+
 export const users: User[] = [alice, bob, charlie];
 
 export const posts: Post[] = [
@@ -36,6 +38,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T08:30:00Z",
     likes: 42,
     comments: 3,
+    likedByMe: true,
   },
   {
     id: "p-2",
@@ -45,6 +48,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T09:10:00Z",
     likes: 7,
     comments: 0,
+    likedByMe: false,
   },
   {
     id: "p-3",
@@ -54,6 +58,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T10:25:00Z",
     likes: 18,
     comments: 2,
+    likedByMe: false,
   },
   {
     id: "p-4",
@@ -64,6 +69,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T11:40:00Z",
     likes: 31,
     comments: 5,
+    likedByMe: true,
   },
   {
     id: "p-5",
@@ -73,5 +79,6 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T13:05:00Z",
     likes: 12,
     comments: 1,
+    likedByMe: false,
   },
 ];

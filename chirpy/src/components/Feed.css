@@ -1,0 +1,18 @@
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.feed-empty {
+  padding: var(--space-6) var(--space-5);
+  border: 2px dashed var(--c-border);
+  border-radius: var(--radius-lg);
+  color: var(--c-text-muted);
+  text-align: center;
+}
+
+.feed-empty__title {
+  color: var(--c-text);
+  font-weight: 500;
+}

@@ -1,3 +1,4 @@
+import "./SuggestionList.css";
 import type { User } from "../types";
 import { UserSuggestion } from "./UserSuggestion";
 

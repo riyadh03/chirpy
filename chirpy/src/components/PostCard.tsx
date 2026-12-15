@@ -15,13 +15,9 @@ export function PostCard({ post }: PostCardProps) {
     <article className="post-card">
       <PostHeader author={post.author} createdAt={post.createdAt} />
       {/* Le discriminant garantit que imageUrl n'est lu que sur un post image. */}
-      {post.kind === "image" ? (
-        <div className="post-card__body">
-          <PostBody content={post.content} />
-          <PostImageBody imageUrl={post.imageUrl} alt={post.content} />
-        </div>
-      ) : (
-        <PostBody content={post.content} />
+      <PostBody content={post.content} />
+      {post.kind === "image" && (
+        <PostImageBody imageUrl={post.imageUrl} alt={post.content} />
       )}
       <PostActions likes={post.likes} comments={post.comments} />
     </article>

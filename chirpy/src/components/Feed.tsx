@@ -1,3 +1,4 @@
+import "./Feed.css";
 import type { Post } from "../types";
 import { PostCard } from "./PostCard";
 
@@ -7,7 +8,11 @@ interface FeedProps {
 
 export function Feed({ posts }: FeedProps) {
   if (posts.length === 0) {
-    return <p className="feed__empty">Aucun post pour l'instant.</p>;
+    return (
+      <section className="feed-empty" aria-label="Fil d’actualité">
+        <h2 className="feed-empty__title">Aucun post pour l'instant.</h2>
+      </section>
+    );
   }
 
   return (
