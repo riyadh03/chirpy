@@ -1,6 +1,7 @@
 import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import type { ChangeEvent, FormEvent, KeyboardEvent } from "react";
 import { PostSchema, MAX_POST_LENGTH } from "../schemas/post";
+import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
@@ -24,8 +25,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     setError(null);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function publishPost() {
     const result = PostSchema.safeParse({ content });
 
     if (!result.success) {
@@ -38,25 +38,41 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     setError(null);
   }
 
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    publishPost();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      publishPost();
+    }
+  }
+
   return (
     <form className="post-form" onSubmit={handleSubmit} noValidate>
-      <label className="sr-only" htmlFor="new-post-content">
-        Qu'avez-vous en tête ?
-      </label>
-      <textarea
+      <Field
         id="new-post-content"
-        className="post-form__textarea"
-        value={content}
-        onChange={handleChange}
-        placeholder="Qu'avez-vous en tête ?"
-        aria-invalid={error !== null}
-        aria-describedby={error !== null ? "new-post-error" : undefined}
-      />
-      {error !== null && (
-        <p className="post-form__error" id="new-post-error" role="alert">
-          {error}
-        </p>
-      )}
+        label="Votre message"
+        hint={`${MAX_POST_LENGTH} caractères maximum`}
+        error={error}
+      >
+        <textarea
+          id="new-post-content"
+          className="post-form__textarea"
+          value={content}
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+          placeholder="Qu'avez-vous en tête ?"
+          aria-invalid={error !== null}
+          aria-describedby={
+            error !== null
+              ? "new-post-content-hint new-post-content-error"
+              : "new-post-content-hint"
+          }
+        />
+      </Field>
       <div className="post-form__footer">
         <span className={counterClassName} aria-live="polite">
           {remaining}

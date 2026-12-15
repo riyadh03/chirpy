@@ -4,9 +4,15 @@ import { UserSuggestion } from "./UserSuggestion";
 
 interface WhoToFollowProps {
   users: User[];
+  followingIds: string[];
+  onToggleFollow: (userId: string) => void;
 }
 
-export function WhoToFollow({ users }: WhoToFollowProps) {
+export function WhoToFollow({
+  users,
+  followingIds,
+  onToggleFollow,
+}: WhoToFollowProps) {
   return (
     <section className="suggestions" aria-labelledby="suggestions-title">
       <h2 className="suggestions__title" id="suggestions-title">
@@ -14,7 +20,12 @@ export function WhoToFollow({ users }: WhoToFollowProps) {
       </h2>
       <ul className="suggestions__list">
         {users.map((user) => (
-          <UserSuggestion key={user.id} user={user} />
+          <UserSuggestion
+            key={user.id}
+            user={user}
+            isFollowing={followingIds.includes(user.id)}
+            onToggleFollow={onToggleFollow}
+          />
         ))}
       </ul>
     </section>
