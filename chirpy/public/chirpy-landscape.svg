@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="600" y1="0" x2="600" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8D7FF"/>
+      <stop offset="1" stop-color="#F6D6C7"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="600" y1="330" x2="600" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7CA58B"/>
+      <stop offset="1" stop-color="#3D6F64"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v700H0z"/>
+  <circle cx="908" cy="176" r="73" fill="#FFF1C2"/>
+  <path fill="#fff" fill-opacity=".72" d="M180 169c11-37 47-58 84-48 18-40 76-53 111-22 40-3 72 29 70 68 25 6 42 27 42 51H159c0-23 8-40 21-49Z"/>
+  <path fill="#91B6BC" d="m0 432 230-176 194 171 218-210 251 222 165-140 142 122v279H0V432Z"/>
+  <path fill="url(#hill)" d="m0 511 205-115 170 92 214-158 224 173 206-137 181 121v213H0V511Z"/>
+  <path fill="#355B55" fill-opacity=".72" d="m420 700 192-329 191 329H420Z"/>
+  <path fill="#F7F1DF" d="m612 371 33 58h-67l34-58Zm-58 80 25 44h-51l26-44Zm120 0 25 44h-51l26-44Zm-151 78 25 43h-50l25-43Zm182 0 25 43h-50l25-43Z"/>
+  <path fill="#294F47" d="M0 611c105-72 190-71 281 0 78-74 165-76 247-3 116-89 208-93 320-1 116-87 232-88 352 0v93H0v-89Z"/>
+</svg>
