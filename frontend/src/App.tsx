@@ -32,12 +32,10 @@ function App() {
   function handleCreate(content: string) {
     const newPost: Post = {
       id: crypto.randomUUID(),
-      kind: "text",
       author: currentUser,
       content,
       createdAt: new Date().toISOString(),
       likes: 0,
-      comments: 0,
       likedByMe: false,
     };
 
