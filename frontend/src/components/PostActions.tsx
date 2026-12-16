@@ -3,18 +3,9 @@ import "./PostActions.css";
 interface PostActionsProps {
   likes: number;
   liked: boolean;
-  onToggleLike: () => void;
-  canDelete: boolean;
-  onDelete: () => void;
 }
 
-export function PostActions({
-  likes,
-  liked,
-  onToggleLike,
-  canDelete,
-  onDelete,
-}: PostActionsProps) {
+export function PostActions({ likes, liked }: PostActionsProps) {
   return (
     <footer className="post-actions">
       <button
@@ -22,16 +13,11 @@ export function PostActions({
         type="button"
         aria-label={liked ? "Retirer le j'aime" : "Aimer"}
         aria-pressed={liked}
-        onClick={onToggleLike}
+        disabled
       >
         <span aria-hidden="true">♡</span>
         <span>{likes}</span>
       </button>
-      {canDelete && (
-        <button className="btn btn--ghost btn--sm" type="button" onClick={onDelete}>
-          Supprimer
-        </button>
-      )}
     </footer>
   );
 }

@@ -2,45 +2,14 @@ import { useState } from "react";
 import { Feed } from "./components/Feed";
 import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
-import { NewPostForm } from "./components/NewPostForm";
 import { WhoToFollow } from "./components/WhoToFollow";
-import { currentUser, posts as initialPosts, users } from "./data/seed";
-import type { Post } from "./types";
+import { currentUser, users } from "./data/seed";
+import { usePosts } from "./hooks/usePosts";
 
 function App() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [followingIds, setFollowingIds] = useState<string[]>([]);
   const suggestedUsers = users.filter((user) => user.id !== currentUser.id);
-
-  function toggleLike(postId: string) {
-    setPosts((previousPosts) =>
-      previousPosts.map((post) => {
-        if (post.id !== postId) {
-          return post;
-        }
-
-        const likedByMe = !post.likedByMe;
-        return {
-          ...post,
-          likedByMe,
-          likes: post.likes + (likedByMe ? 1 : -1),
-        };
-      }),
-    );
-  }
-
-  function handleCreate(content: string) {
-    const newPost: Post = {
-      id: crypto.randomUUID(),
-      author: currentUser,
-      content,
-      createdAt: new Date().toISOString(),
-      likes: 0,
-      likedByMe: false,
-    };
-
-    setPosts((previousPosts) => [newPost, ...previousPosts]);
-  }
+  const { posts, loading, error } = usePosts();
 
   function toggleFollow(userId: string) {
     setFollowingIds((previousIds) =>
@@ -50,10 +19,12 @@ function App() {
     );
   }
 
-  function deletePost(postId: string) {
-    setPosts((previousPosts) =>
-      previousPosts.filter((post) => post.id !== postId),
-    );
+  if (loading) {
+    return <p>Chargement…</p>;
+  }
+
+  if (error) {
+    return <p role="alert">Erreur : {error.message}</p>;
   }
 
   return (
@@ -67,13 +38,7 @@ function App() {
         />
       }
     >
-      <NewPostForm onCreate={handleCreate} />
-      <Feed
-        posts={posts}
-        currentUserId={currentUser.id}
-        onToggleLike={toggleLike}
-        onDeletePost={deletePost}
-      />
+      <Feed posts={posts} />
     </Layout>
   );
 }

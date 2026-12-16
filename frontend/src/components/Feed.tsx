@@ -7,17 +7,9 @@ import { PostCard } from "./PostCard";
 
 interface FeedProps {
   posts: Post[];
-  currentUserId: string;
-  onToggleLike: (postId: string) => void;
-  onDeletePost: (postId: string) => void;
 }
 
-export function Feed({
-  posts,
-  currentUserId,
-  onToggleLike,
-  onDeletePost,
-}: FeedProps) {
+export function Feed({ posts }: FeedProps) {
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
   const normalizedQuery = query.trim().toLowerCase();
@@ -51,13 +43,7 @@ export function Feed({
       ) : (
         <section className="feed" aria-label="Fil d’actualité">
           {sortedPosts.map((post) => (
-            <PostCard
-              key={post.id}
-              post={post}
-              currentUserId={currentUserId}
-              onToggleLike={() => onToggleLike(post.id)}
-              onDelete={() => onDeletePost(post.id)}
-            />
+            <PostCard key={post.id} post={post} />
           ))}
         </section>
       )}
