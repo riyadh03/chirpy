@@ -7,9 +7,10 @@ import type { Post } from "../types";
 
 interface PostCardProps {
   post: Post;
+  onToggleLike: () => void;
 }
 
-export function PostCard({ post }: PostCardProps) {
+export function PostCard({ post, onToggleLike }: PostCardProps) {
   return (
     <article className="post-card">
       <PostHeader author={post.author} createdAt={post.createdAt} />
@@ -17,6 +18,7 @@ export function PostCard({ post }: PostCardProps) {
       <PostActions
         likes={post.likes}
         liked={post.likedByMe}
+        onToggleLike={onToggleLike}
       />
     </article>
   );

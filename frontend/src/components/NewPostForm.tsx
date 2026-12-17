@@ -6,11 +6,18 @@ import "./NewPostForm.css";
 
 interface NewPostFormProps {
   onCreate: (content: string) => void;
+  isPending: boolean;
+  mutationError: string | null;
 }
 
-export function NewPostForm({ onCreate }: NewPostFormProps) {
+export function NewPostForm({
+  onCreate,
+  isPending,
+  mutationError,
+}: NewPostFormProps) {
   const [content, setContent] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const error = validationError ?? mutationError;
 
   const remaining = MAX_POST_LENGTH - content.length;
   const counterClassName =
@@ -22,20 +29,20 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
 
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
     setContent(event.target.value);
-    setError(null);
+    setValidationError(null);
   }
 
   function publishPost() {
     const result = PostSchema.safeParse({ content });
 
     if (!result.success) {
-      setError(result.error.issues[0]?.message ?? "Le contenu est invalide.");
+      setValidationError(result.error.issues[0]?.message ?? "Le contenu est invalide.");
       return;
     }
 
     onCreate(result.data.content);
     setContent("");
-    setError(null);
+    setValidationError(null);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -77,7 +84,11 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         <span className={counterClassName} aria-live="polite">
           {remaining}
         </span>
-        <button className="btn btn--primary" type="submit" disabled={!content.trim()}>
+        <button
+          className="btn btn--primary"
+          type="submit"
+          disabled={!content.trim() || isPending}
+        >
           Poster
         </button>
       </div>

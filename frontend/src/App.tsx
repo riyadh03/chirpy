@@ -2,14 +2,19 @@ import { useState } from "react";
 import { Feed } from "./components/Feed";
 import { Header } from "./components/Header";
 import { Layout } from "./components/Layout";
+import { NewPostForm } from "./components/NewPostForm";
 import { WhoToFollow } from "./components/WhoToFollow";
 import { currentUser, users } from "./data/seed";
+import { useCreatePost } from "./hooks/useCreatePost";
 import { usePosts } from "./hooks/usePosts";
+import { useToggleLike } from "./hooks/useToggleLike";
 
 function App() {
   const [followingIds, setFollowingIds] = useState<string[]>([]);
   const suggestedUsers = users.filter((user) => user.id !== currentUser.id);
-  const { posts, loading, error } = usePosts();
+  const { data: posts = [], isPending, error } = usePosts();
+  const createPost = useCreatePost();
+  const toggleLike = useToggleLike();
 
   function toggleFollow(userId: string) {
     setFollowingIds((previousIds) =>
@@ -19,7 +24,15 @@ function App() {
     );
   }
 
-  if (loading) {
+  function handleCreate(content: string) {
+    createPost.mutate(content);
+  }
+
+  function handleToggleLike(postId: string) {
+    toggleLike.mutate(postId);
+  }
+
+  if (isPending) {
     return <p>Chargement…</p>;
   }
 
@@ -38,7 +51,12 @@ function App() {
         />
       }
     >
-      <Feed posts={posts} />
+      <NewPostForm
+        onCreate={handleCreate}
+        isPending={createPost.isPending}
+        mutationError={createPost.error?.message ?? null}
+      />
+      <Feed posts={posts} onToggleLike={handleToggleLike} />
     </Layout>
   );
 }
