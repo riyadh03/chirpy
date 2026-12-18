@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
+import { saveUser } from "../data/database.js";
 import { store } from "../data/store.js";
 import { optionalAuth, requireAuth, signToken } from "../middleware/auth.js";
 import { toPublicUser } from "../views.js";
@@ -46,6 +47,7 @@ router.post("/register", (req, res) => {
     bio: "",
     createdAt: new Date().toISOString(),
   };
+  saveUser(user);
   store.users.set(user.id, user);
   store.usersByUsername.set(user.username, user.id);
   const token = signToken({ sub: user.id, username: user.username });

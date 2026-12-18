@@ -1,0 +1,5 @@
+.feed-page__following {
+  margin-bottom: var(--space-3);
+  color: var(--c-text-muted);
+  font-size: 14px;
+}

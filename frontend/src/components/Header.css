@@ -15,6 +15,11 @@
   color: #fff;
   font-size: 20px;
   font-weight: 600;
+  text-decoration: none;
+}
+
+.header__logo.active {
+  box-shadow: 0 0 0 3px var(--c-primary-soft);
 }
 
 .header__title {
@@ -28,7 +33,34 @@
   font-size: 14px;
 }
 
-.header__following {
-  color: var(--c-text-muted);
-  font-size: 13px;
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.header__link {
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.header__link:hover,
+.header__link.active {
+  color: var(--c-primary);
+}
+
+.header__link.active {
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .header__nav {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }

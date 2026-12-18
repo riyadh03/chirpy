@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import type { Post, User } from "../types.js";
+import { savePost, saveUser } from "./database.js";
 import { store } from "./store.js";
 
 function hash(password: string): string {
@@ -24,9 +25,11 @@ function daysAgo(n: number): string {
 }
 
 export function seed(): void {
-  store.users.clear();
-  store.usersByUsername.clear();
-  store.posts.clear();
+  if (store.users.size > 0) {
+    // eslint-disable-next-line no-console
+    console.log(`[seed] ${store.users.size} users, ${store.posts.size} posts chargés depuis SQLite.`);
+    return;
+  }
 
   const alice = makeUser("alice", "alice123", "Alice Martin", "Dev front-end. Curieuse de tout.");
   const bob = makeUser("bob", "bob123", "Bob Durand", "Back-end Java. Fan de concurrence.");
@@ -40,6 +43,7 @@ export function seed(): void {
   for (const u of [alice, bob, charlie]) {
     store.users.set(u.id, u);
     store.usersByUsername.set(u.username, u.id);
+    saveUser(u);
   }
 
   const posts: Array<Omit<Post, "id">> = [
@@ -137,7 +141,9 @@ export function seed(): void {
 
   for (const p of posts) {
     const id = crypto.randomUUID();
-    store.posts.set(id, { id, ...p });
+    const post = { id, ...p };
+    store.posts.set(id, post);
+    savePost(post);
   }
 
   // eslint-disable-next-line no-console

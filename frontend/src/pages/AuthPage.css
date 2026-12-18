@@ -1,0 +1,34 @@
+.auth-page {
+  max-width: 480px;
+  margin: var(--space-5) auto;
+}
+
+.auth-page__title {
+  margin-bottom: var(--space-4);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.auth-form__input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+}
+
+.auth-form__input[aria-invalid="true"] {
+  border-color: var(--c-error);
+}
+
+.auth-form__error {
+  color: var(--c-error);
+}
+
+.auth-page__footer {
+  margin-top: var(--space-4);
+}

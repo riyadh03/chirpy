@@ -29,9 +29,15 @@
 
 .post-card__name {
   overflow: hidden;
+  color: inherit;
   font-weight: 500;
   text-overflow: ellipsis;
+  text-decoration: none;
   white-space: nowrap;
+}
+
+.post-card__name:hover {
+  color: var(--c-primary);
 }
 
 .post-card__sub {
@@ -53,6 +59,32 @@
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
   object-fit: cover;
+}
+
+.post-card__edit {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.post-card__manage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.post-card__textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: var(--space-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-surface);
+  resize: vertical;
+}
+
+.post-card__textarea[aria-invalid="true"] {
+  border-color: var(--c-error);
 }
 
 @keyframes post-in {

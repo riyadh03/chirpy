@@ -1,64 +1,39 @@
-import { useState } from "react";
-import { Feed } from "./components/Feed";
-import { Header } from "./components/Header";
-import { Layout } from "./components/Layout";
-import { NewPostForm } from "./components/NewPostForm";
-import { WhoToFollow } from "./components/WhoToFollow";
-import { currentUser, users } from "./data/seed";
-import { useCreatePost } from "./hooks/useCreatePost";
-import { usePosts } from "./hooks/usePosts";
-import { useToggleLike } from "./hooks/useToggleLike";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import { AuthProvider } from "./context/AuthProvider";
+import { FeedPage } from "./pages/FeedPage";
+import { LoginPage } from "./pages/LoginPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { ProfilePage } from "./pages/ProfilePage";
+import { RegisterPage } from "./pages/RegisterPage";
 
-function App() {
-  const [followingIds, setFollowingIds] = useState<string[]>([]);
-  const suggestedUsers = users.filter((user) => user.id !== currentUser.id);
-  const { data: posts = [], isPending, error } = usePosts();
-  const createPost = useCreatePost();
-  const toggleLike = useToggleLike();
-
-  function toggleFollow(userId: string) {
-    setFollowingIds((previousIds) =>
-      previousIds.includes(userId)
-        ? previousIds.filter((id) => id !== userId)
-        : [...previousIds, userId],
-    );
-  }
-
-  function handleCreate(content: string) {
-    createPost.mutate(content);
-  }
-
-  function handleToggleLike(postId: string) {
-    toggleLike.mutate(postId);
-  }
-
-  if (isPending) {
-    return <p>Chargement…</p>;
-  }
-
-  if (error) {
-    return <p role="alert">Erreur : {error.message}</p>;
-  }
-
+export default function App() {
   return (
-    <Layout
-      header={<Header followingCount={followingIds.length} />}
-      sidebar={
-        <WhoToFollow
-          users={suggestedUsers}
-          followingIds={followingIds}
-          onToggleFollow={toggleFollow}
-        />
-      }
-    >
-      <NewPostForm
-        onCreate={handleCreate}
-        isPending={createPost.isPending}
-        mutationError={createPost.error?.message ?? null}
-      />
-      <Feed posts={posts} onToggleLike={handleToggleLike} />
-    </Layout>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Navigate to="/feed" replace />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/feed"
+            element={
+              <ProtectedRoute>
+                <FeedPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile/:username"
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
-
-export default App;

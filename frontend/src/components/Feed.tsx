@@ -7,10 +7,11 @@ import { PostCard } from "./PostCard";
 
 interface FeedProps {
   posts: Post[];
+  currentUserId: string;
   onToggleLike: (postId: string) => void;
 }
 
-export function Feed({ posts, onToggleLike }: FeedProps) {
+export function Feed({ posts, currentUserId, onToggleLike }: FeedProps) {
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
   const normalizedQuery = query.trim().toLowerCase();
@@ -47,6 +48,7 @@ export function Feed({ posts, onToggleLike }: FeedProps) {
             <PostCard
               key={post.id}
               post={post}
+              isOwnPost={post.author.id === currentUserId}
               onToggleLike={() => onToggleLike(post.id)}
             />
           ))}

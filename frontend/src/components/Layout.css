@@ -47,3 +47,11 @@
     position: static;
   }
 }
+
+.layout--no-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "main";
+  max-width: 760px;
+}

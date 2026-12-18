@@ -1,4 +1,5 @@
 import type { Post, User } from "../types.js";
+import { loadPosts, loadUsers } from "./database.js";
 
 export interface Store {
   users: Map<string, User>;
@@ -7,10 +8,13 @@ export interface Store {
 }
 
 export function createStore(): Store {
+  const users = loadUsers();
+  const posts = loadPosts();
+
   return {
-    users: new Map(),
-    usersByUsername: new Map(),
-    posts: new Map(),
+    users: new Map(users.map((user) => [user.id, user])),
+    usersByUsername: new Map(users.map((user) => [user.username, user.id])),
+    posts: new Map(posts.map((post) => [post.id, post])),
   };
 }
 
